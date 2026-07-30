@@ -161,7 +161,7 @@ export function Hero() {
               alt="Le P'tit Crousti — pizza sur place ou à emporter"
               width={1056}
               height={236}
-              className="relative left-1/2 w-[98vw] max-w-none -translate-x-1/2 drop-shadow-[0_3px_0_rgba(36,23,16,0.12)] sm:w-[126vw] md:w-[156vw]"
+              className="relative left-1/2 w-[94vw] max-w-none -translate-x-1/2 drop-shadow-[0_3px_0_rgba(36,23,16,0.12)] sm:w-[100vw] md:w-[106vw]"
             />
           </h1>
           <p
