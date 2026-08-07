@@ -9,7 +9,7 @@ export function Nouveautes() {
       id="nouveautes"
       tone="farine"
       eyebrow="Nouveautés du moment"
-      index="04 — Ça tourne"
+      index="05 — Ça tourne"
     >
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">

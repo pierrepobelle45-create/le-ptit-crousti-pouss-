@@ -11,6 +11,7 @@ import {
   type PizzaCategory,
 } from '../data/menu'
 import { Section } from '../components/Section'
+import { IngredientsLine } from '../components/Ingredients'
 
 type Filter = PizzaCategory | 'tout'
 
@@ -23,7 +24,7 @@ export function Carte() {
   )
 
   return (
-    <Section id="carte" tone="farine" eyebrow="La carte" index={`02 — ${menu.length} pizzas`}>
+    <Section id="carte" tone="farine" eyebrow="La carte" index={`03 — ${menu.length} pizzas`}>
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="font-display text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.92] text-encre">
@@ -95,8 +96,21 @@ export function Carte() {
         {/* Desserts & salades */}
         <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-encre/15 bg-encre/15 sm:grid-cols-2">
           <ExtrasList title="Desserts" hint="fait maison" items={desserts} />
-          <ExtrasList title="Salades" hint="nos suggestions" items={salades} />
+          <ExtrasList title="Salades" hint="en accompagnement" items={salades} />
         </div>
+
+        {/* Renvoi carte d'été */}
+        <a
+          href="#ete"
+          className="group mt-6 flex flex-wrap items-center justify-between gap-4 rounded-sm bg-basilic-deep px-6 py-5 text-farine transition-colors hover:bg-basilic md:px-8"
+        >
+          <span className="font-serif text-xl md:text-2xl">
+            La carte d'été est aussi disponible — pizzas & salades de saison
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-croute-soft">
+            Voir la carte d'été ↑
+          </span>
+        </a>
 
         {/* Indication crème */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-encre/15 pt-6">
@@ -127,11 +141,13 @@ function PizzaCard({ pizza }: { pizza: Pizza }) {
         isRegional ? 'ring-1 ring-inset ring-tomate/30' : ''
       }`}
     >
-      {isRegional && (
-        <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-tomate px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.25em] text-farine">
-          ✦ Haut-Doubs
-        </span>
-      )}
+      <div className="mb-4 h-5">
+        {isRegional && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-tomate px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.25em] text-farine">
+            ✦ Haut-Doubs
+          </span>
+        )}
+      </div>
 
       <header className="flex items-baseline justify-between gap-4 border-b border-encre/15 pb-4">
         <h3 className="font-display text-2xl text-encre md:text-3xl">{pizza.name}</h3>
@@ -193,34 +209,5 @@ function ExtrasList({
         ))}
       </ul>
     </div>
-  )
-}
-
-function IngredientsLine({
-  text,
-  highlight = [],
-}: {
-  text: string
-  highlight?: string[]
-}) {
-  if (!highlight.length) return <>{text}</>
-  // Split en gardant le séparateur ", "
-  const parts = text.split(/, /)
-  return (
-    <>
-      {parts.map((part, i) => {
-        const isHi = highlight.some((h) => part.toLowerCase().includes(h.toLowerCase()))
-        return (
-          <span key={i}>
-            {isHi ? (
-              <span className="font-medium text-tomate">{part}</span>
-            ) : (
-              part
-            )}
-            {i < parts.length - 1 ? ', ' : ''}
-          </span>
-        )
-      })}
-    </>
   )
 }

@@ -5,7 +5,7 @@ type Props = HTMLAttributes<HTMLElement> & {
   eyebrow?: string
   index?: string
   children: ReactNode
-  tone?: 'farine' | 'encre' | 'braise' | 'tomate'
+  tone?: 'farine' | 'encre' | 'braise' | 'tomate' | 'paper'
   bleed?: boolean
 }
 
@@ -14,6 +14,7 @@ const toneClasses = {
   encre: 'bg-encre text-farine',
   braise: 'bg-braise text-farine',
   tomate: 'bg-tomate text-farine',
+  paper: 'bg-farine-strong text-encre',
 } as const
 
 export function Section({

@@ -3,6 +3,7 @@ import { Header } from './components/Header'
 import { PhoneFloat } from './components/PhoneFloat'
 import { Hero } from './sections/Hero'
 import { Maison } from './sections/Maison'
+import { Ete } from './sections/Ete'
 import { Fabrication } from './sections/Fabrication'
 import { Carte } from './sections/Carte'
 import { Terroir } from './sections/Terroir'
@@ -21,6 +22,7 @@ export default function App() {
       <Header />
       <Hero />
       <Maison />
+      <Ete />
       <Fabrication />
       <Carte />
       <Terroir />

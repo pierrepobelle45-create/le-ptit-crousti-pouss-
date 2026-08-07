@@ -13,7 +13,7 @@ export function Distributeurs() {
       id="distributeurs"
       tone="braise"
       eyebrow="Distributeurs 24/7"
-      index="05 — Libre-service"
+      index="06 — Libre-service"
     >
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         {/* Intro */}

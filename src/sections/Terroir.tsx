@@ -41,7 +41,7 @@ export function Terroir() {
       id="terroir"
       tone="encre"
       eyebrow="Le terroir du Haut-Doubs"
-      index="03 — Produits régionaux"
+      index="04 — Produits régionaux"
     >
       <div ref={root} className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">

@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { business } from '../data/business'
 
-const links = [
+const links: Array<{ href: string; label: string; accent?: boolean }> = [
   { href: '#maison', label: 'La maison' },
+  { href: '#ete', label: "Carte d'été", accent: true },
   { href: '#carte', label: 'Carte' },
   { href: '#terroir', label: 'Terroir' },
   { href: '#distributeurs', label: '24/7' },
@@ -47,8 +48,11 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
-              className="font-mono text-[10px] uppercase tracking-[0.22em] text-encre/65 transition-colors hover:text-tomate"
+              className={`font-mono text-[10px] uppercase tracking-[0.22em] transition-colors hover:text-tomate ${
+                l.accent ? 'text-basilic' : 'text-encre/65'
+              }`}
             >
+              {l.accent && <span aria-hidden>✦ </span>}
               {l.label}
             </a>
           ))}
