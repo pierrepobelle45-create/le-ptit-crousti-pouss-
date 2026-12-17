@@ -83,6 +83,14 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>© {new Date().getFullYear()} Le P'tit Crousti · Orchamps-Vennes</span>
             <a
+              href="https://www.xn--lina-dpa.fr/"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 hover:text-farine"
+            >
+              Site créé par <img src="/linea.svg" width={12} height={12} alt="" /> Linéa
+            </a>
+            <a
               href="/mentions-legales"
               className="underline decoration-croute-soft underline-offset-4 hover:text-farine"
             >
@@ -103,9 +111,6 @@ export function Footer() {
               Avis Google ↗
             </a>
           </div>
-          <span>
-            site par <a href="mailto:pierrepobelle45@gmail.com" className="underline decoration-tomate underline-offset-4 hover:text-farine">Linéa</a> · le geste juste
-          </span>
         </div>
       </div>
     </footer>
